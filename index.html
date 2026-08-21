@@ -77,6 +77,13 @@
 
   .brand { text-decoration: none; color: inherit; }
   .brand img { display: block; }
+  /* On the narrowest phones the name was wrapping to two lines while the OS
+     badge sat 16px away, so the two read as one crowded block. The badge repeats
+     what the download buttons already say, so it goes rather than shrinks. */
+  @media (max-width: 26rem) {
+    .badge-os { display: none; }
+    .brand { white-space: nowrap; }
+  }
 
   /* The mark is the product's whole idea in one shape, so give it room rather
      than treating it as a bullet point. Drops out below the fold on phones
@@ -150,6 +157,11 @@
   @media (min-width: 60rem) { .hero { grid-template-columns: 1fr 1.15fr; gap: 3.5rem; } }
   .stack { display: grid; gap: 0.75rem; align-content: start; }
   .cols { display: grid; gap: 2.5rem; }
+  /* Stacked, these are two separate sections with their own eyebrow and heading,
+     so the gap has to say "new section" — the tightened phone .cols gap is for
+     bordered cards and reads as a paragraph break here. Holds until they
+     actually sit side by side. */
+  @media (max-width: 41.999rem) { .cols.two:not(.cards) { gap: 2.75rem; } }
   @media (min-width: 42rem) { .cols.two { grid-template-columns: 1fr 1fr; gap: 3rem; } }
   .points { display: grid; gap: 1.2rem; margin-top: 2rem; }
   /* Two up as soon as there is room, three only when the tiles keep their width —
@@ -192,6 +204,11 @@
      themselves, which is why the comparison uses .tile. */
   @media (max-width: 40rem) {
     .band { padding: 2.75rem 0; }
+    /* Cards can sit close — their borders do the separating. Bare prose columns
+       cannot: stacked, the only thing between one section's last line and the
+       next section's eyebrow is this gap, so it has to read as a section break
+       rather than a paragraph break. See .cols.two below for the same gap held
+       across the stacked-but-not-phone widths. */
     .cols { gap: 1.2rem; }
     .points { gap: 1rem; margin-top: 1.5rem; }
     .hero { gap: 2rem; padding-bottom: 2.5rem; }
@@ -271,7 +288,7 @@
       Most filters try to guess what's bad and block it. Tiny Internet works the other
       way around — nothing opens unless you choose it.
     </p>
-    <div class="cols two" style="margin-top: 2rem;">
+    <div class="cols two cards" style="margin-top: 2rem;">
       <div class="tile">
         <h3>A normal browser</h3>
         <p>
