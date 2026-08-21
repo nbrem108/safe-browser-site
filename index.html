@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tiny Internet — a smaller internet for young children</title>
-<meta name="description" content="A browser for children two to ten that opens only the websites you approve. Windows and macOS. No account, no tracking, and nothing about your child sent to an AI service.">
+<meta name="description" content="A browser for young children that opens only the websites you approve. Windows and macOS. No account, no tracking, and nothing about your child sent to an AI service.">
 <meta property="og:title" content="Tiny Internet — a smaller internet">
 <meta property="og:description" content="Your child gets a screen with a small list of hand-checked websites, and nothing else.">
 <meta property="og:type" content="website">
@@ -145,6 +145,19 @@
   .app .nm { font: 800 0.8rem/1.2 var(--sans); color: #1e293b; }
   .app .cat { font: 400 0.62rem/1 var(--sans); text-transform: uppercase; letter-spacing: 0.07em; color: #94a3b8; }
 
+  /* The point of the replica is only obvious next to what it replaces, so the
+     comparison sits directly under it. */
+  .vs { display: grid; gap: 0.7rem; margin-top: 1rem; }
+  @media (min-width: 30rem) { .vs { grid-template-columns: 1fr 1fr; } }
+  .vs-col { background: var(--card); border: 1px solid var(--rule); border-radius: 14px; padding: 1rem 1.1rem; }
+  .vs-col.ours { background: var(--sky-wash); border-color: transparent; }
+  .vs-col p { font-size: 0.92rem; color: var(--ink-soft); }
+  .vs-h {
+    font: 800 0.72rem/1 var(--sans); letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--muted); margin-bottom: 0.45rem;
+  }
+  .vs-col.ours .vs-h { color: var(--sky-deep); }
+
   /* ---------- layout helpers ---------- */
   .hero { display: grid; gap: 2.5rem; padding: 1.5rem 0 3.5rem; align-items: center; }
   @media (min-width: 60rem) { .hero { grid-template-columns: 1fr 1.15fr; gap: 3.5rem; } }
@@ -200,7 +213,7 @@
     <div class="stack">
       <img class="hero-mark" src="/assets/icon-mark.svg" width="104" height="104"
            alt="The Tiny Internet icon: a small house and tree inside a warm circle.">
-      <p class="eyebrow">Made for ages 2 to 10</p>
+      <p class="eyebrow">For young children, with a parent in control</p>
       <h1>A smaller internet.</h1>
       <p class="lede">
         Your child gets a screen with a small list of hand-checked websites, and nothing else.
@@ -212,6 +225,7 @@
       </div>
     </div>
 
+    <div>
     <div class="shot" role="img"
          aria-label="The Tiny Internet home screen: a blue toolbar with a Safe marker and a site picker, above a warm yellow page of app tiles for PBS Kids, Sesame Street, NASA Kids and others.">
       <div class="shot-bar">
@@ -239,6 +253,20 @@
         </div>
       </div>
     </div>
+
+    <div class="vs">
+      <div class="vs-col">
+        <p class="vs-h">A normal browser</p>
+        <p>A search box, feeds, ads, recommendations, and links that lead to more
+           links. It never ends, and nobody picked any of it.</p>
+      </div>
+      <div class="vs-col ours">
+        <p class="vs-h">Tiny Internet</p>
+        <p>A short list of websites, and that's the whole internet.
+           Mom or dad decide what opens.</p>
+      </div>
+    </div>
+    </div>
   </section>
 </div>
 
@@ -264,20 +292,19 @@
       <div class="tile">
         <span class="ico" aria-hidden="true">🔗</span>
         <h3>Links can't wander</h3>
-        <p>Tapping a link that leads off your list stops right there. Pop-ups and
-           redirects stop too, so the usual ways out are closed.</p>
+        <p>A link off the list stops right there. So do pop-ups and redirects.</p>
       </div>
       <div class="tile">
         <span class="ico" aria-hidden="true">🧹</span>
         <h3>Ads and trackers removed</h3>
-        <p>Advertising and tracking scripts are blocked before they load. Pages
-           arrive quieter, with less pulling at your child's attention.</p>
+        <p>Blocked before they load. Calm and Reader views strip autoplay video
+           and clutter from the busier sites.</p>
       </div>
       <div class="tile">
-        <span class="ico" aria-hidden="true">🌿</span>
-        <h3>A calmer page</h3>
-        <p>Calm and Reader views strip out autoplay video, animation and clutter
-           when a site is busier than you'd like.</p>
+        <span class="ico" aria-hidden="true">🔎</span>
+        <h3>No search, nothing recommended</h3>
+        <p>There is no search box and no feed. Nothing is suggested, autoplayed
+           or queued up next — the only way anywhere is the list.</p>
       </div>
     </div>
   </section>
@@ -356,41 +383,21 @@
     </p>
     <div class="btns" style="margin-top: 1.6rem;">
       <a class="btn" href="/download/windows"><strong>Download for Windows</strong><span>Windows 10 or later · 90 MB</span></a>
-      <a class="btn ghost" href="/download/mac"><strong>Download for macOS</strong><span>macOS 12 or later · Apple silicon</span></a>
-      <a class="btn ghost" href="/download/mac?arch=intel"><strong>Download for Mac (Intel)</strong><span>macOS 12 or later · older Macs</span></a>
+      <a class="btn ghost" href="/download/mac"><strong>Download for macOS</strong><span>macOS 12 or later · 90 MB</span></a>
     </div>
+    <p style="margin-top: 0.9rem; font-size: 0.84rem; color: var(--muted);">
+      On an older Mac? <a href="/download/mac?arch=intel">Get the Intel version</a>.</p>
     <!-- Filled in from /api/stats, which reads GitHub's own asset counters. Stays
          hidden unless a real number comes back, so a page with no published
          release yet simply does not mention it. -->
     <p id="dl-count" class="fine" hidden style="margin-top: 1rem;"></p>
     <div class="note">
-      <p><strong>You will see a warning the first time you open it.</strong> During
-         the beta the app isn't yet registered with Microsoft and Apple, so both
-         will ask whether you're sure. That registration is coming before the
-         wider release.</p>
-      <p style="margin-top: 0.7rem;"><strong>On Windows:</strong> choose
-         <em>More info → Run anyway</em>.</p>
-      <p style="margin-top: 0.7rem;"><strong>On a Mac:</strong> open it once and
-         let it be refused, then go to <em>System Settings → Privacy &amp; Security</em>,
-         scroll down, and click <em>Open Anyway</em>. Older advice to right-click
-         and choose <em>Open</em> no longer works — Apple removed that shortcut in
-         macOS Sequoia.</p>
-      <p style="margin-top: 0.9rem;"><strong>What it sends.</strong> With the
-         settings it ships with, nothing about your child leaves your computer —
-         no account, no analytics, no crash reports. Three things do go out and
-         none of them is about your child;
-         <a href="/privacy">the full list is here</a>, written from the source code.</p>
-      <p style="margin-top: 0.9rem;"><strong>If something goes wrong.</strong> Email
-         <a href="mailto:support@tinyinternet.app">support@tinyinternet.app</a>. The
-         parent dashboard has a <em>Show details for support</em> button that reads off
-         the version and the computer it's running on for you to paste in — you see all
-         of it before you send anything. The app keeps no error log and has no crash
-         reporting, so nothing reaches us unless you send it.</p>
-      <p style="margin-top: 0.9rem;"><strong>Updates.</strong> On Windows the app
-         updates itself — it downloads new versions quietly in the background and
-         they apply the next time it's closed and reopened. On a Mac you'll need
-         to download it again when we tell you there's a new one; automatic
-         updates there need the Apple registration mentioned above.</p>
+      <p><strong>Your computer will ask whether you&rsquo;re sure</strong> the first
+         time you open it. That is expected during the beta &mdash; say yes, and it
+         opens normally from then on.</p>
+      <p style="margin-top: 0.7rem;"><strong>Anything else?</strong> Email
+         <a href="mailto:support@tinyinternet.app">support@tinyinternet.app</a>, or read
+         <a href="/privacy">what the app sends and where</a>.</p>
     </div>
   </section>
 </div>
