@@ -150,8 +150,11 @@
   @media (min-width: 60rem) { .hero { grid-template-columns: 1fr 1.15fr; gap: 3.5rem; } }
   .stack { display: grid; gap: 0.75rem; align-content: start; }
   .cols { display: grid; gap: 2.5rem; }
-  @media (min-width: 48rem) { .cols.two { grid-template-columns: 1fr 1fr; gap: 3rem; } }
+  @media (min-width: 42rem) { .cols.two { grid-template-columns: 1fr 1fr; gap: 3rem; } }
   .points { display: grid; gap: 1.2rem; margin-top: 2rem; }
+  /* Two up as soon as there is room, three only when the tiles keep their width —
+     between the two the tiles were running the full column, one per row. */
+  @media (min-width: 36rem) { .points { grid-template-columns: repeat(2, 1fr); } }
   @media (min-width: 48rem) { .points { grid-template-columns: repeat(3, 1fr); } }
   .tile {
     background: var(--card); border: 1px solid var(--rule); border-radius: 18px;
@@ -183,6 +186,22 @@
   .foot { border-top: 1px solid var(--rule); padding: 2.5rem 0 3.5rem; color: var(--muted); font-size: 0.92rem; }
   .foot p { max-width: 44rem; }
   .foot .fine { margin-top: 0.9rem; font-size: 0.84rem; }
+
+  /* Phones: the page is one long column, so the work is closing the gaps that
+     only made sense when things sat side by side. Grouping comes from the cards
+     themselves, which is why the comparison uses .tile. */
+  @media (max-width: 40rem) {
+    .band { padding: 2.75rem 0; }
+    .cols { gap: 1.2rem; }
+    .points { gap: 1rem; margin-top: 1.5rem; }
+    .hero { gap: 2rem; padding-bottom: 2.5rem; }
+    .btns .btn { flex: 1 1 100%; text-align: center; align-items: center; }
+    /* The replica has to stay a grid of tiles down to the narrowest phone — as a
+       single column it stops looking like the thing being described. */
+    .shot-body { padding: 1.3rem 0.8rem 1.5rem; }
+    .grid-apps { grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 0.6rem; }
+    .note, .blockrow { margin-top: 1.2rem; }
+  }
 
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 </style>
@@ -253,16 +272,16 @@
       way around — nothing opens unless you choose it.
     </p>
     <div class="cols two" style="margin-top: 2rem;">
-      <div>
+      <div class="tile">
         <h3>A normal browser</h3>
-        <p style="color: var(--ink-soft); margin-top: 0.4rem;">
+        <p>
           Search, feeds, ads, recommendations, and links leading to more links.
           The internet never ends, and nobody chose what comes next.
         </p>
       </div>
-      <div>
+      <div class="tile">
         <h3>Tiny Internet</h3>
-        <p style="color: var(--ink-soft); margin-top: 0.4rem;">
+        <p>
           A short list of websites you choose — and that's the whole internet.
         </p>
       </div>
