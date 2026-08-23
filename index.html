@@ -396,8 +396,7 @@
     <p class="eyebrow">Getting it</p>
     <h2>Still an early beta.</h2>
     <p style="color: var(--ink-soft); margin-top: 0.6rem;">
-      Tiny Internet is being tested with a small group of families. It's free during
-      the beta, and everyone who joins the beta keeps it free for good.
+      Tiny Internet is being tested with a small group of families.
     </p>
     <div class="btns" style="margin-top: 1.6rem;">
       <a class="btn" href="/download/windows"><strong>Download for Windows</strong><span>Windows 10 or later · 90 MB</span></a>
@@ -405,18 +404,6 @@
     </div>
     <p style="color: var(--ink-soft); margin-top: 0.9rem;">
       On an older Mac? <a href="/download/mac?arch=intel">Get the Intel version</a>.</p>
-    <!-- Filled in from /api/stats, which reads GitHub's own asset counters. Stays
-         hidden unless a real number comes back, so a page with no published
-         release yet simply does not mention it. -->
-    <p id="dl-count" class="fine" hidden style="margin-top: 1rem;"></p>
-    <div class="note">
-      <p><strong>Your computer will ask whether you&rsquo;re sure</strong> the first
-         time you open it. That is expected during the beta &mdash; say yes, and it
-         opens normally from then on.</p>
-      <p style="margin-top: 0.7rem;"><strong>Anything else?</strong> Email
-         <a href="mailto:support@tinyinternet.app">support@tinyinternet.app</a>, or read
-         <a href="/privacy">what the app sends and where</a>.</p>
-    </div>
   </section>
 </div>
 
@@ -435,21 +422,6 @@
   </div>
 </footer>
 
-<script>
-  // Decorative only — the page is complete and correct without it. Any failure,
-  // including "no release published yet", leaves the element hidden rather than
-  // putting an error or a zero in front of a parent.
-  fetch('/api/stats')
-    .then(function (r) { return r.json(); })
-    .then(function (d) {
-      if (typeof d.downloads !== 'number' || d.downloads <= 0) return;
-      var el = document.getElementById('dl-count');
-      el.textContent = d.downloads.toLocaleString() + ' downloads so far'
-        + (d.latest ? ' · latest release ' + d.latest : '');
-      el.hidden = false;
-    })
-    .catch(function () { /* leave it hidden */ });
-</script>
 
 </body>
 </html>
