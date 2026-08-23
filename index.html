@@ -105,6 +105,9 @@
   .btn.ghost { background: transparent; color: var(--sky); }
   .btn.ghost span { opacity: 0.75; }
   .btn.ghost:hover { background: var(--sky-wash); border-color: var(--sky); transform: translateY(-1px); }
+  /* .btn sets display:inline-flex, which beats the [hidden] UA default. */
+  [hidden] { display: none !important; }
+  .other-os { color: var(--ink-soft); font: 400 0.9rem/1.4 var(--sans); }
   a { color: var(--sky); }
   a:focus-visible, .btn:focus-visible { outline: 3px solid var(--sky); outline-offset: 3px; }
 
@@ -243,10 +246,11 @@
         else to wander. No open web, no search, and no links leading somewhere you
         didn't approve.
       </p>
-      <div class="btns" style="margin-top: 1.1rem;">
-        <a class="btn" href="/download/windows"><strong>Download for Windows</strong><span>Windows 10 or later · 90 MB</span></a>
-        <a class="btn ghost" href="/download/mac"><strong>Download for macOS</strong><span>macOS 12 or later · 90 MB</span></a>
+      <div class="btns" data-downloads style="margin-top: 1.1rem;">
+        <a class="btn" data-os="windows" href="/download/windows"><strong>Download for Windows</strong><span>Windows 10 or later · 90 MB</span></a>
+        <a class="btn ghost" data-os="mac" href="/download/mac"><strong>Download for macOS</strong><span>macOS 12 or later · 90 MB</span></a>
       </div>
+      <p class="other-os" hidden style="margin-top: 0.7rem;"></p>
     </div>
 
     <div class="shot" role="img"
@@ -398,11 +402,12 @@
     <p style="color: var(--ink-soft); margin-top: 0.6rem;">
       Tiny Internet is being tested with a small group of families.
     </p>
-    <div class="btns" style="margin-top: 1.6rem;">
-      <a class="btn" href="/download/windows"><strong>Download for Windows</strong><span>Windows 10 or later · 90 MB</span></a>
-      <a class="btn ghost" href="/download/mac"><strong>Download for macOS</strong><span>macOS 12 or later · 90 MB</span></a>
+    <div class="btns" data-downloads style="margin-top: 1.6rem;">
+      <a class="btn" data-os="windows" href="/download/windows"><strong>Download for Windows</strong><span>Windows 10 or later · 90 MB</span></a>
+      <a class="btn ghost" data-os="mac" href="/download/mac"><strong>Download for macOS</strong><span>macOS 12 or later · 90 MB</span></a>
     </div>
-    <p style="color: var(--ink-soft); margin-top: 0.9rem;">
+    <p class="other-os" hidden style="margin-top: 0.7rem;"></p>
+    <p data-mac-only style="color: var(--ink-soft); margin-top: 0.9rem;">
       On an older Mac? <a href="/download/mac?arch=intel">Get the Intel version</a>.</p>
   </section>
 </div>
@@ -423,5 +428,42 @@
 </footer>
 
 
+<script>
+// Both download buttons ship in the HTML so the page still works with JS off or
+// when the guess is wrong. If we can name the platform, the other one collapses
+// into a text link underneath — one button to press, the other still one click away.
+(function () {
+  var d = navigator.userAgentData && navigator.userAgentData.platform;
+  var p = (d || navigator.platform || navigator.userAgent || '').toLowerCase();
+  var os = /win/.test(p) ? 'windows' : (/mac/.test(p) ? 'mac' : null);
+  // iPad reports "MacIntel" with a touch screen; it is not a Mac we have a build for.
+  if (os === 'mac' && navigator.maxTouchPoints > 1 && !d) os = null;
+  if (!os) return;
+
+  var label = { windows: 'Windows', mac: 'macOS' };
+  Array.prototype.forEach.call(document.querySelectorAll('[data-downloads]'), function (box) {
+    var other = box.querySelector('[data-os]:not([data-os="' + os + '"])');
+    var mine = box.querySelector('[data-os="' + os + '"]');
+    if (!other || !mine) return;
+    other.hidden = true;
+    mine.className = 'btn';
+    var line = box.parentNode.querySelector('.other-os');
+    if (!line) return;
+    var a = document.createElement('a');
+    a.href = other.getAttribute('href');
+    a.textContent = 'Download for ' + label[other.getAttribute('data-os')];
+    line.appendChild(document.createTextNode('On another computer? '));
+    line.appendChild(a);
+    line.appendChild(document.createTextNode('.'));
+    line.hidden = false;
+  });
+
+  if (os !== 'mac') {
+    Array.prototype.forEach.call(document.querySelectorAll('[data-mac-only]'), function (el) {
+      el.hidden = true;
+    });
+  }
+})();
+</script>
 </body>
 </html>
